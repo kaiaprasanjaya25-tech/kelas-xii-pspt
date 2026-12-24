@@ -150,6 +150,20 @@ document.addEventListener("submit", (e) => {
   }
 });
 render();
+// Mode admin hanya di laptop sendiri (Live Server atau buka file langsung).
+// Di GitHub Pages semua orang jadi pengunjung dan data dibaca dari data.json.
+const ADMIN = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+if (!ADMIN) {
+  document.body.classList.add("view");
+  D = [];
+  fetch("data.json", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((v) => {
+      D = v;
+      render();
+    })
+    .catch(() => alertMsg("Data belum bisa dimuat. Coba muat ulang halaman."));
+}
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 if (!calm) {
   if (window.Lenis) {
