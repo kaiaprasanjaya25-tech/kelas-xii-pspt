@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>KELAS XII PSPT</title>
+    <meta name="claude:search" content="Jurnal iuran uang wisuda Rp750.000 per siswa. Tambah atau hapus nama, catat cicilan, lihat grafik bulanan dan urutan siswa yang hampir lunas. Tampilan biru dongker dan hijau tua.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true">
+      <span>XII PSPT GRADUATION.</span>
+    </div>
+    <header id="atas">
+      <canvas id="gl" aria-hidden="true">
+      </canvas>
+      <div class="veil">
+      </div>
+      <h1>KELAS XII PSPT</h1>
+      <p>Catatan uang kelulusan kelas.</p>
+      <p id="dl">
+      </p>
+      <nav class="menu" aria-label="Bagian">
+        <a href="#atas">Beranda</a>
+        <a href="#siswa">Daftar siswa</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#ringkas">Total terkumpul</a>
+        <a href="#tanya">Tanya jawab</a>
+      </nav>
+      <svg viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="px" fill="#0f4d33" d="M0 40C200 0 350 80 560 45S800 20 900 40V140H0Z"/>
+        <path fill="var(--bg)" d="M0 75C220 40 400 100 620 75S820 60 900 75V100H0Z"/>
+      </svg>
+    </header>
+    <section id="siswa">
+      <h2 class="words">Daftar nama siswa</h2>
+      <form class="row" id="add">
+        <input id="nama" placeholder="Nama siswa yang ikut" aria-label="Nama siswa" required maxlength="60">
+        <button class="pri">Tambah nama</button>
+      </form>
+      <div class="row">
+        <input id="cari" placeholder="Cari nama" aria-label="Cari nama">
+      </div>
+      <div class="scroll"><table id="tb"></table>
+      </div>
+      <div class="row">
+        <button id="bk">Cadangkan atau pulihkan data</button>
+      </div>
+    </section>
+    <section id="spek">
+      <h2 class="words">Seberapa penuh kas kita</h2>
+      <canvas id="sp" role="img" aria-label="Batang hijau menunjukkan bagian dana yang sudah terkumpul">
+      </canvas>
+    </section>
+    <section id="grafik">
+      <h2 class="words">Grafik pembayaran</h2>
+      <div class="grid">
+        <div class="card" id="c1">
+        </div>
+        <div class="card" id="c2">
+        </div>
+      </div>
+    </section>
+    <section id="ringkas">
+      <h2 class="words">Total terkumpul</h2>
+      <div class="grid" id="stat">
+      </div>
+    </section>
+    <section id="tanya">
+      <h2 class="words">Tanya jawab</h2>
+      <details>
+        <summary>Boleh bayar kurang dari Rp150.000?</summary>
+        <p>Boleh. Nominalnya bebas, asalkan total Rp750.000 terkumpul paling lambat Mei.</p>
+      </details>
+      <details>
+        <summary>Bagaimana kalau ada yang tidak ikut?</summary>
+        <p>Jangan tambahkan namanya, atau buka namanya lalu pilih Hapus nama. Riwayat pembayarannya ikut terhapus, jadi cadangkan dulu.</p>
+      </details>
+    </section>
+    <footer>KELAS XII PSPT, WISUDA 2027</footer>
+    <nav id="nav" aria-label="Menu">
+      <button class="rad" data-go="atas" style="--x:0px;--y:-160px">Beranda</button>
+      <button class="rad" data-go="siswa" style="--x:62px;--y:-148px">Siswa</button>
+      <button class="rad" data-go="grafik" style="--x:115px;--y:-115px">Grafik</button>
+      <button class="rad" data-go="ringkas" style="--x:148px;--y:-62px">Total</button>
+      <button class="rad" data-go="tanya" style="--x:160px;--y:0px">Tanya</button>
+      <button id="fab" aria-label="Buka menu">Menu</button>
+    </nav>
+    <div id="pill">
+      <span id="pt"></span>
+      <button class="pri" id="bayar">Masukkan dana</button>
+    </div>
+    <dialog id="sheet">
+    </dialog>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tanstack/table-core@8.20.5/build/umd/index.production.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js">
+    </script>
+    <script src="script.js">
+    </script>
+  </body>
+</html>
