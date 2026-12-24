@@ -401,3 +401,13 @@ footer {
     animation: none;
   }
 }
+
+/* Sembunyikan alat edit untuk pengunjung */
+.view #add,
+.view #bayar,
+.view #bk,
+.view #pay,
+.view [data-del],
+.view [data-h] {
+  display: none;
+}
