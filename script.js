@@ -27,9 +27,9 @@ function alertMsg(t) {
   $("#dl").textContent = t;
 }
 function render() {
-  const total = D.reduce((a, s) => a + sum(s), 0), target = D.length * T, lunas = D.filter((s) => sum(s) >= T).length, pct = target ? Math.round(total / target * 100) : 0;
+  const total = D.reduce((a, s) => a + sum(s), 0), target = Math.max(34, D.length) * T, lunas = D.filter((s) => sum(s) >= T).length, pct = target ? Math.round(total / target * 100) : 0;
   $("#dl").textContent = hari > END ? "Batas 31 Mei 2027 sudah lewat." : `Rp750.000 per siswa, terkumpul paling lambat 31 Mei 2027. Sisa ${Math.ceil((END - hari) / 864e5)} hari.`;
-  $("#stat").innerHTML = [["Total terkumpul", rp(total), `${pct}% dari ${rp(target)}`], ["Masih kurang", rp(target - total), D.length ? `Kelas perlu sekitar ${rp(Math.ceil((target - total) / bulan))} per bulan` : "Tambahkan nama dulu"], ["Siswa lunas", `${lunas} / ${D.length}`, "yang ikut wisuda"]].map(([a, b, c], i) => `<div class="card">${a}<b>${b}</b>${i ? "" : `<div class="bar"><i style="width:${pct}%"></i></div>`}${c}</div>`).join("");
+  $("#stat").innerHTML = [["Total terkumpul", rp(total), `${pct}% dari ${rp(target)}`], ["Tersisa", rp(target - total), `dari target ${rp(target)} (${target / T} anak)`], ["Siswa lunas", `${lunas} / ${D.length}`, "yang ikut wisuda"]].map(([a, b, c], i) => `<div class="card">${a}<b>${b}</b>${i ? "" : `<div class="bar"><i style="width:${pct}%"></i></div>`}${c}</div>`).join("");
   $("#pt").textContent = rp(total);
   const m = {};
   D.forEach((s) => s.p.forEach((x) => {
@@ -249,7 +249,7 @@ function frame(ms) {
   }
   if (seen.has(sp)) {
     fit(sp);
-    const x = sp.getContext("2d"), W = sp.width, H = sp.height, all = D.length * T, f = all ? D.reduce((a, s) => a + sum(s), 0) / all : 0, on = Math.round(f * 72), w = W / 72;
+    const x = sp.getContext("2d"), W = sp.width, H = sp.height, all = Math.max(34, D.length) * T, f = all ? D.reduce((a, s) => a + sum(s), 0) / all : 0, on = Math.round(f * 72), w = W / 72;
     x.clearRect(0, 0, W, H);
     for (let i = 0; i < 72; i++) {
       const h = (H - 60) * (i < on ? 0.7 + 0.08 * Math.sin(t * 2 + i * 0.5) : 0.1 + 0.4 * Math.sin(Math.PI * i / 72) * Math.abs(Math.sin(t + i * 0.3)));
