@@ -411,3 +411,8 @@ footer {
 .view [data-h] {
   display: none;
 }
+/* Sembunyikan kolom Per bulan */
+#tb th:nth-child(4),
+#tb td:nth-child(4) {
+  display: none;
+}
