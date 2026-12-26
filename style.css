@@ -416,3 +416,15 @@ footer {
 #tb td:nth-child(4) {
   display: none;
 }
+@media (max-width: 760px) {
+  header #ghost { opacity: .35 !important; }
+  header h1, header p { text-shadow: 0 2px 12px #000; }
+  header p { color: #fff !important; }
+  header h1 { font-size: 17vw !important; line-height: 1 !important; }
+  header h1 .nw { display: block; }
+  header h1 .g { font-variation-settings: "wght" 800, "wdth" 80, "slnt" 0 !important; }
+  #tb { min-width: 0 !important; font-size: 13px; }
+  #tb th, #tb td { padding: 8px 4px; }
+  #tb th { letter-spacing: 0; font-size: 10px; }
+  #tb button { padding: 6px 10px; }
+}
