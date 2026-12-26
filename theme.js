@@ -46,7 +46,7 @@
     }`;
   document.head.appendChild(css);
 
-  const items = [["Beranda", "atas"], ["Siswa", "siswa"], ["Grafik", "grafik"], ["Total", "ringkas"], ["Tanya", "tanya"]];
+  const items = [["Beranda", "atas"], ["Siswa", "siswa"], ["Grafik", "grafik"]];
   const nav = document.createElement("nav");
   nav.className = "pn";
   nav.setAttribute("aria-label", "Utama");
