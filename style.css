@@ -424,3 +424,7 @@ footer {
   #tb th { letter-spacing: 0; font-size: 10px; }
   #tb button { padding: 6px 10px; }
 }
+/* Sembunyikan bagian "Seberapa penuh kas kita" */
+#spek {
+  display: none;
+}
