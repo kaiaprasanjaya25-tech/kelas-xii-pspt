@@ -1,6 +1,6 @@
 // Efek TextPressure untuk judul di tampilan pertama
 (() => {
-  const JARAK = 260; // radius pengaruh kursor (px)
+  const JARAK = innerWidth <= 760 ? 130 : 260; // radius pengaruh (px), lebih kecil di HP
 
   const font = document.createElement("link");
   font.rel = "stylesheet";
@@ -35,7 +35,8 @@
     // Tanpa sentuhan, "tekanan" berjalan sendiri (berguna di HP)
     if (now - lastMove > 2500) {
       x = box.left + box.width * (0.5 + 0.5 * Math.sin(now / 900));
-      y = box.top + box.height / 2;
+      // di HP gelombangnya bergantian antara baris atas dan bawah
+      y = box.top + box.height * (innerWidth <= 760 ? 0.5 + 0.25 * Math.sin(now / 1800) : 0.5);
     }
     // Baca semua posisi dulu, baru ubah tampilannya
     const power = letters.map((el) => {
