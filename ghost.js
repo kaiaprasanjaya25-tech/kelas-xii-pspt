@@ -18,10 +18,6 @@
   canvas.id = "ghost";
   canvas.setAttribute("aria-hidden", "true");
   header.prepend(canvas);
-  const hint = document.createElement("p");
-  hint.textContent = "Gerakkan kursor atau sentuh layar";
-  hint.style.cssText = "position:relative;color:#9ca3af;font-size:14px";
-  document.getElementById("dl").after(hint);
 
   const gl = canvas.getContext("webgl", { premultipliedAlpha: false });
   if (!gl) return;
