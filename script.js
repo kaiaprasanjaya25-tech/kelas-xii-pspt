@@ -1,4 +1,4 @@
-const T = 75e4, END = new Date(2027, 4, 31), KEY = "pspt-wisuda", $ = (s) => document.querySelector(s);
+const T = 7e5, END = new Date(2027, 4, 31), KEY = "pspt-wisuda", $ = (s) => document.querySelector(s);
 let D = [];
 try {
   D = JSON.parse(localStorage.getItem(KEY)) || [];
@@ -28,7 +28,7 @@ function alertMsg(t) {
 }
 function render() {
   const total = D.reduce((a, s) => a + sum(s), 0), target = Math.max(34, D.length) * T, lunas = D.filter((s) => sum(s) >= T).length, pct = target ? Math.round(total / target * 100) : 0;
-  $("#dl").textContent = hari > END ? "Batas 31 Mei 2027 sudah lewat." : `Rp750.000 per siswa, terkumpul paling lambat 31 Mei 2027. Sisa ${Math.ceil((END - hari) / 864e5)} hari.`;
+  $("#dl").textContent = hari > END ? "Batas 31 Mei 2027 sudah lewat." : `Rp700.000 per siswa, terkumpul paling lambat 31 Mei 2027. Sisa ${Math.ceil((END - hari) / 864e5)} hari.`;
   $("#stat").innerHTML = [["Total terkumpul", rp(total), `${pct}% dari ${rp(target)}`], ["Tersisa", rp(target - total), `dari target ${rp(target)} (${target / T} anak)`], ["Siswa lunas", `${lunas} / ${D.length}`, "yang ikut wisuda"]].map(([a, b, c], i) => `<div class="card">${a}<b>${b}</b>${i ? "" : `<div class="bar"><i style="width:${pct}%"></i></div>`}${c}</div>`).join("");
   $("#pt").textContent = rp(total);
   const m = {};
@@ -54,7 +54,7 @@ function table() {
     rows = t.getRowModel().rows.map((r) => r.original);
   } else rows.sort((a, b) => sum(b) - sum(a));
   $("#tb").innerHTML = "<tr><th>Nama<th>Sudah bayar<th>Sisa<th>Per bulan<th></tr>" + (rows.map((s) => {
-    const v = sum(s), k = T - v;
+    const v = sum(s), k = Math.max(0, T - v);
     return `<tr><td>${esc(s.nama)}<div class="bar"><i style="width:${v / T * 100}%"></i></div><td>${rp(v)}<td>${k ? rp(k) : "Lunas"}<td>${k ? rp(Math.ceil(k / bulan)) : "-"}<td><button data-s="${s.id}">Buka</button></tr>`;
   }).join("") || '<tr><td colspan="5">Belum ada nama.</tr>');
 }
@@ -65,7 +65,7 @@ function sheet(id) {
   } else if (!s) {
     d.innerHTML = "<h3>Pilih siswa</h3><ul>" + D.map((x) => `<li>${esc(x.nama)}<button data-s="${x.id}">Pilih</button></li>`).join("") + '</ul><div class="row"><button data-x>Tutup</button></div>';
   } else {
-    const k = T - sum(s);
+    const k = Math.max(0, T - sum(s));
     d.innerHTML = `<h3>${esc(s.nama)}</h3><p>${k ? "Sisa " + rp(k) : "Sudah lunas"}</p>${k ? `<form id="pay" data-id="${s.id}"><div class="row"><input id="n" inputmode="numeric" placeholder="Nominal, contoh 150000" aria-label="Nominal" required><input id="tg" type="date" value="${today}" aria-label="Tanggal" required></div><p id="eja" aria-live="polite"></p><div class="row"><button class="pri">Simpan pembayaran</button></div></form>` : ""}<ul>${s.p.map((x, i) => `<li>${x.d}, ${rp(x.n)}<button data-h="${i}" data-id="${s.id}">Hapus</button></li>`).join("")}</ul><div class="row"><button data-x>Tutup</button><button data-del="${s.id}">Hapus nama</button></div>`;
   }
   if (!d.open) d.showModal();
